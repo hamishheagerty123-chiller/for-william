@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>For William</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="A playful interactive Christmas card for a phone. You swipe a surfer along a photo of a wave to unlock it, then work through three photo and video clues to find out what the present is. Full-screen sea photos with brush lettering.">
+<meta name="claude:search" content="A playful interactive Christmas card for a phone. You swipe a surfer along a photo of a wave to unlock it, then work through two photo and video clues to find out what the present is. Full-screen sea photos with brush lettering.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave&family=Rubik:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:dark;--deep:#0a3436;--foam:#f4faf7;--sea:#2f7f78;--hot:#ff6a4a}
@@ -46,17 +46,6 @@ button.quiet{background:none;color:var(--foam);text-decoration:underline;text-un
 #lens{pointer-events:auto;touch-action:none;cursor:grab;transition:opacity .6s}
 #lens.gone{opacity:0;pointer-events:none}
 
-/* 3: pull the plug */
-#drain{background:#6fa35a}
-#stuck{position:absolute;left:50%;bottom:27%;width:min(62vw,34vh);transform:translateX(-58%);filter:drop-shadow(0 7px 3px #1d3d1a88)}
-#water,#edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#edge{fill:none;stroke:var(--foam);stroke-width:12;stroke-linecap:round;opacity:.92}
-#plug{position:absolute;left:50%;bottom:150px;width:132px;height:150px;margin:0 0 0 -66px;padding:0;background:none;border-radius:20px;touch-action:none;cursor:grab}
-#plug svg{width:100%;height:100%;display:block;overflow:visible}
-#plug.idle svg{animation:tug 1.6s ease-in-out infinite}
-@keyframes tug{0%,55%,100%{transform:none}70%{transform:translateY(-12px)}82%{transform:translateY(2px)}}
-#drain .top h2,#drain .top{transition:none}
-
 /* 4: the footage */
 #film{display:none;grid-template-rows:minmax(0,1.35fr) minmax(290px,1fr)}
 #film.on{display:grid}
@@ -84,7 +73,7 @@ dt{color:#3d6a69}dd{font-weight:600}
 /* foam that washes over between scenes */
 #foam{position:absolute;top:0;height:100%;left:0;width:calc(100% + 240px);transform:translateX(-110%);pointer-events:none;z-index:9;fill:var(--foam)}
 #spray{z-index:8}
-@media(prefers-reduced-motion:reduce){#nudge,#plug.idle svg{animation:none}#nudge{opacity:1}#lens{transition:none}}
+@media(prefers-reduced-motion:reduce){#nudge{animation:none}#nudge{opacity:1}#lens{transition:none}}
 </style>
 </head>
 <body>
@@ -98,47 +87,17 @@ dt{color:#3d6a69}dd{font-weight:600}
     </div>
   </div>
   <div class="top"><h1>William, there's a present at the end of this wave</h1></div>
-  <div class="low"><p id="rideSay" aria-live="polite">Turn your sound up, then swipe yourself along it.</p><div id="track"><div id="fill"></div></div></div>
+  <div class="low"><p id="rideSay" aria-live="polite">Swipe yourself along it to unlock.</p><div id="track"><div id="fill"></div></div></div>
 </section>
 
 <section class="scene" id="wipe" aria-label="Clue one">
   <img class="full" src="blue.jpg" alt="William surfing a green wave under a blue sky" draggable="false">
   <canvas class="full" id="lens"></canvas>
   <div class="top"><h2 id="wipeHead">There's water on the lens</h2></div>
-  <div class="low"><p id="wipeSay" aria-live="polite">Give it a wipe with your finger to find your first clue.</p><button id="wipeGo" hidden>Next clue</button></div>
+  <div class="low"><p id="wipeSay" aria-live="polite">Give it a wipe with your finger to find your first clue.</p><button id="wipeGo" hidden>Last clue</button></div>
 </section>
 
-<section class="scene" id="drain" aria-label="Clue two">
-  <svg class="full" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc4dc"/><stop offset="1" stop-color="#eef3dc"/></linearGradient></defs>
-    <path fill="url(#sky)" d="M-400-400H800V480H-400z"/>
-    <path fill="#a9cba0" d="M-400 420Q-60 330 120 392T420 360T800 400V800H-400z"/>
-    <path fill="#86b574" d="M-400 470Q-100 400 60 440T330 432T800 450V800H-400z"/>
-    <path fill="none" stroke="#4d7f45" stroke-width="9" stroke-linecap="round" d="M-400 474Q-100 404 60 444T330 436T800 454M60 446Q80 480 40 520M330 438Q310 462 338 500"/>
-    <g fill="#3f7040"><circle cx="58" cy="428" r="20"/><circle cx="80" cy="434" r="15"/><circle cx="345" cy="420" r="23"/><circle cx="370" cy="430" r="16"/></g>
-    <path fill="#6fa35a" d="M-400 540Q-40 480 200 506T800 510V800H-400z"/>
-    <path fill="#5b9049" d="M-400 640Q0 590 240 622T800 610V800H-400z"/>
-    <g transform="translate(282 478)">
-      <path fill="#1d3d1a55" d="M-14 78q46-14 98 0q-46 12-98 0z"/>
-      <path fill="#e9ebe4" d="M4 44h11v34H4zM56 44h11v34H56z"/><path fill="#fbfbf6" d="M16 46h11v33H16zM67 44h11v35H67z"/>
-      <path fill="#fbfbf6" d="M-2 18Q0 6 16 7L68 5Q84 6 84 24Q84 52 68 53L16 55Q-2 54-2 18z"/>
-      <path fill="#26302c" d="M22 7Q48 2 50 18Q48 34 32 29Q18 26 22 7zM64 28Q84 20 84 34Q82 52 68 53Q56 44 64 28z"/>
-      <path fill="none" stroke="#26302c" stroke-width="4" stroke-linecap="round" d="M84 18q12 12 6 34"/>
-      <path fill="#26302c" d="M-32-10Q-42-14-44-6Q-36 0-28-2zM2-10Q12-14 14-6Q6 0-2-2z"/>
-      <path fill="#fbfbf6" d="M-28-14Q-15-22-2-14L-2 12Q-4 28-15 28T-28 12z"/><path fill="#26302c" d="M-28-14Q-22-19-15-18L-17 4Q-27 6-28-4z"/>
-      <ellipse cx="-15" cy="20" rx="13" ry="9" fill="#eba9a0"/><path fill="#8d4a45" d="M-21 18h4v4h-4zM-13 18h4v4h-4z"/>
-      <circle cx="-22" cy="-4" r="3.6" fill="#fff"/><circle cx="-23" cy="-4" r="2"/><circle cx="-8" cy="-4" r="3" fill="#26302c"/>
-    </g>
-  </svg>
-  <img id="stuck" src="surfer.png" alt="William, still in his surfing crouch, stranded in a field with a cow" draggable="false">
-  <div id="water"><img class="full" src="gold.jpg" alt="William crouching on a wave in low sun" draggable="false"></div>
-  <svg id="edge" aria-hidden="true"><path/></svg>
-  <div class="top"><h2 id="drainHead">There's a plug at the bottom of the sea</h2></div>
-  <div class="low"><p id="drainSay" aria-live="polite">Go on. Pull it up.</p><button id="drainGo" hidden>Last clue</button></div>
-  <button id="plug" class="idle" aria-label="Pull the plug"><svg viewBox="0 0 132 150" aria-hidden="true"><g fill="none" stroke="#e8eeec" stroke-width="6"><ellipse cx="66" cy="20" rx="17" ry="15"/><ellipse cx="66" cy="44" rx="6" ry="10"/><ellipse cx="66" cy="61" rx="6" ry="10"/><ellipse cx="66" cy="78" rx="6" ry="10"/></g><path fill="#17211f" d="M20 104v14Q24 144 66 144T112 118V104z"/><ellipse cx="66" cy="104" rx="46" ry="17" fill="#33423f"/><ellipse cx="66" cy="101" rx="33" ry="10" fill="#4a5c58"/><ellipse cx="66" cy="97" rx="11" ry="6" fill="#e8eeec"/></svg></button>
-</section>
-
-<section class="scene" id="film" aria-label="Clue three">
+<section class="scene" id="film" aria-label="Clue two">
   <div class="shot"><video class="full" id="vid" playsinline preload="auto" aria-label="William surfing a wave until it closes over him"></video></div>
   <div class="say"><h2 id="filmSay" aria-live="polite">Let's check the footage</h2><button id="filmGo" hidden>Fine. What's my present?</button><button class="quiet" id="filmAgain" hidden>Watch that again</button></div>
 </section>
@@ -263,42 +222,15 @@ function clean(){wiped=true;lens.classList.add('gone');$('wipeHead').textContent
 lens.addEventListener('pointerdown',e=>{wiping=[e.clientX,e.clientY];try{lens.setPointerCapture(e.pointerId)}catch{}rub(e)});
 lens.addEventListener('pointermove',rub);
 for(const t of ['pointerup','pointercancel'])lens.addEventListener(t,()=>{wiping=null;checkLens()});
-$('wipeGo').onclick=()=>go('drain');
-
-// ---- 3: pull the plug ----
-const seaImg=document.querySelector('#water img'), plug=$('plug'); let pull=null, lift=0, popped=false, nudges=0;
-function level(y,t){ // draw the top of the water at height y
-  let pts='',path='';
-  for(let i=0;i<=24;i++){const x=W*i/24,h=y+Math.sin(i*.8+t*5)*9+Math.sin(i*.37-t*3)*7;pts+=`,${x}px ${h}px`;path+=(i?'L':'M')+x+' '+h}
-  $('water').style.clipPath=`polygon(0 ${H}px${pts},${W}px ${H}px)`;
-  document.querySelector('#edge path').setAttribute('d',y<-20||y>H+20?'':path);
-}
-function pop(){
-  if(popped)return;popped=true;pull=null;plug.classList.remove('idle');
-  const r=plug.getBoundingClientRect();splash(r.left+66,r.top+100,70,(Math.random()-.5)*8,-16,70);
-  plug.style.transition='transform .6s ease-in';plug.style.transform=`translateY(${-H}px) rotate(50deg)`;setTimeout(()=>{plug.hidden=true},620);
-  $('drainHead').textContent='Oh no';$('drainSay').textContent='';
-  const from=performance.now(),len=calm?1:2600;
-  const step=now=>{const k=clamp((now-from)/len,0,1);level(-40+(H+80)*k*k*(1.6-.6*k),k*2.6);
-    if(k<1&&popped)return requestAnimationFrame(step);
-    if(!popped)return;
-    $('water').hidden=true;$('drainHead').textContent="Clue two: there's no sea where you're going";$('drainSay').textContent="You'll still be surfing, though. The cow has questions.";$('drainGo').hidden=false};
-  requestAnimationFrame(step);
-}
-plug.addEventListener('pointerdown',e=>{if(popped)return;pull=e.clientY;lift=0;plug.classList.remove('idle');try{plug.setPointerCapture(e.pointerId)}catch{}});
-plug.addEventListener('pointermove',e=>{if(pull===null)return;lift=Math.min(0,e.clientY-pull);plug.style.transform=`translateY(${lift*.6}px)`;if(lift<-90)pop()});
-for(const t of ['pointerup','pointercancel'])plug.addEventListener(t,()=>{if(popped||pull===null)return;pull=null;plug.style.transform='';plug.classList.add('idle');if(++nudges>2)pop();else $('drainSay').textContent='Harder. Hold it and drag it upwards.'});
-plug.addEventListener('click',e=>{if(e.detail===0)pop()});
-$('drainGo').onclick=()=>{ // this tap is what lets the phone play the film with sound later
+$('wipeGo').onclick=()=>{ // this tap is what lets the phone play the film later
   vid.muted=false;const q=vid.play();if(q)q.catch(()=>{});vid.pause();go('film')};
 
 // ---- 4: the footage ----
-const vid=$('vid'), lines=[[0,"Let's check the footage"],[1.7,"He's up!"],[3.4,'Looking good, actually'],[5.6,'Oh, he might get barrelled'],[7.2,'And...'],[8.1,'William?'],[9.2,'Clue three: you need some practice']];
-const tune=new Audio();
+const vid=$('vid'), lines=[[0,"Let's check the footage"],[1.7,"He's up!"],[3.4,'Looking good, actually'],[5.6,'Oh, he might get barrelled'],[7.2,'And...'],[8.1,'William?'],[9.2,'Clue two: you need some practice']];
 const media=(el,file,type)=>fetch(file).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{el.src=URL.createObjectURL(new Blob([b],{type}))}).catch(()=>{el.src=file});
-media(vid,'footage.mp4','video/mp4');media(tune,'tune.wav','audio/wav');
+media(vid,'footage.mp4','video/mp4');
 let filmTimer=0;
-function verdict(){clearTimeout(filmTimer);if(now!=='film')return;$('filmSay').textContent='Clue three: you need some practice';$('filmGo').hidden=$('filmAgain').hidden=false}
+function verdict(){clearTimeout(filmTimer);if(now!=='film')return;$('filmSay').textContent='Clue two: you need some practice';$('filmGo').hidden=$('filmAgain').hidden=false}
 function play(){
   $('filmGo').hidden=$('filmAgain').hidden=true;$('filmSay').textContent=lines[0][1];
   try{vid.currentTime=0}catch{}
@@ -308,10 +240,10 @@ function play(){
 }
 vid.addEventListener('timeupdate',()=>{if(vid.ended||now!=='film'||vid.paused)return;const l=lines.filter(l=>l[0]<=vid.currentTime).pop();if(l&&$('filmSay').textContent!==l[1])$('filmSay').textContent=l[1]});
 vid.addEventListener('ended',()=>setTimeout(verdict,100));
-$('filmAgain').onclick=play;$('filmGo').onclick=()=>{try{tune.currentTime=0}catch{}tune.play().catch(()=>{});go('gift')};
+$('filmAgain').onclick=play;$('filmGo').onclick=()=>go('gift');
 
 // ---- 5: the present ----
-$('again').onclick=()=>{tune.pause();go('ride')};
+$('again').onclick=()=>go('ride');
 // The voucher is stored encrypted. The key is only in the link on the printed QR code (after the #), so the page alone never reveals it.
 async function unlock(){
   const k=location.hash.match(/^#([0-9a-f]{32})$/);if(!k||!self.crypto?.subtle)return;
@@ -326,14 +258,13 @@ async function unlock(){
 unlock();addEventListener('hashchange',unlock);
 
 const enter={
-  ride(){p=best=tries=0;done=held=false;$('nudge').style.display='';$('rideSay').textContent='Turn your sound up, then swipe yourself along it.';drawRide()},
+  ride(){p=best=tries=0;done=held=false;$('nudge').style.display='';$('rideSay').textContent='Swipe yourself along it to unlock.';drawRide()},
   wipe(){wiped=false;wiping=null;lens.classList.remove('gone');$('wipeGo').hidden=true;$('wipeHead').textContent="There's water on the lens";$('wipeSay').textContent='Give it a wipe with your finger to find your first clue.';wipeImg.complete?fog():wipeImg.onload=fog},
-  drain(){popped=false;pull=null;nudges=0;plug.hidden=false;plug.style.transition=plug.style.transform='';plug.classList.add('idle');$('water').hidden=false;aim(seaImg,820);level(-40,0);$('drainGo').hidden=true;$('drainHead').textContent="There's a plug at the bottom of the sea";$('drainSay').textContent='Go on. Pull it up.'},
   film(){setTimeout(play,calm?0:500)},
   gift(){$('gift').scrollTop=0;setTimeout(()=>{for(let i=0;i<5;i++)splash(W*(i+.5)/5,H*.98,34,(Math.random()-.5)*9,-24,W/5)},calm?0:600)}
 };
 function size(){
-  W=innerWidth;H=innerHeight;sc.width=W;sc.height=H;drawRide();aim(wipeImg,600);aim(seaImg,820);if(!popped)level(-40,0);
+  W=innerWidth;H=innerHeight;sc.width=W;sc.height=H;drawRide();aim(wipeImg,600);
   if(now==='wipe'&&!wiped&&wipeImg.complete)fog();
 }
 addEventListener('resize',size);size();
