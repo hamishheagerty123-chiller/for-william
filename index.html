@@ -67,7 +67,6 @@ dt{color:#3d6a69}dd{font-weight:600}
 .stub{border-radius:0 0 18px 18px;border-top:2px dashed #7da5a0;padding:14px 20px 16px;text-align:center;-webkit-mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat}
 
 #real{width:100%;max-width:400px;margin-top:26px;text-align:center}
-#real p{font-size:19px;font-weight:600;text-shadow:0 2px 10px #0a3436}
 #real img{display:block;width:100%;border-radius:18px;margin-top:12px;box-shadow:0 12px 26px #0008}
 
 /* foam that washes over between scenes */
@@ -111,7 +110,7 @@ dt{color:#3d6a69}dd{font-weight:600}
         <dl><dt>Who</dt><dd>You and me</dd><dt>Where</dt><dd>The Wave, Bristol</dd><dt>What</dt><dd>Two surf sessions each</dd><dt>When</dt><dd>You pick the day</dd></dl></div>
       <div class="stub"><span id="stubSay">Merry Christmas, William. Come and find me for the real voucher.</span></div>
     </div>
-    <div id="real" hidden><p>Told you. All paid for.</p><img id="voucher" alt="The Wave e-gift voucher with its QR code, voucher code and expiry date of 17 December 2027"></div>
+    <div id="real" hidden><img id="voucher" alt="The Wave e-gift voucher with its QR code, voucher code and expiry date of 17 December 2027"></div>
     <button class="quiet" id="again">Ride it again</button>
   </div>
 </section>
@@ -256,7 +255,7 @@ addEventListener('visibilitychange',()=>{if(document.hidden)song.pause()});$('fi
 // ---- 5: the present ----
 $('again').onclick=()=>{song.pause();go('ride')};
 open('locked.bin','image/jpeg').then(u=>{
-  $('voucher').src=u;$('real').hidden=false;$('stubSay').textContent="Merry Christmas, William. It's real, too. Scroll down.";
+  $('voucher').src=u;$('real').hidden=false;$('stubSay').textContent="Merry Christmas, William. Scroll down.";
 },()=>{});
 
 const enter={
