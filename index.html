@@ -160,6 +160,7 @@ function go(id){
 }
 
 // ---- 1: ride ----
+let hello='Swipe yourself along it to unlock.';
 let p=0, held=false, lastX=0, best=0, tries=0, done=false;
 const wipeouts=['Wiped out already? Keep your finger down.','Paddle, paddle, paddle!','So close. Well, not that close.','The five-year-olds are getting further than this.'];
 function drawRide(){
@@ -227,8 +228,17 @@ $('wipeGo').onclick=()=>{ // this tap is what lets the phone play the film later
 
 // ---- 4: the footage ----
 const vid=$('vid'), lines=[[0,"Let's check the footage"],[1.7,"He's up!"],[3.4,'Looking good, actually'],[5.6,'Oh, he might get barrelled'],[7.2,'And...'],[8.1,'William?'],[9.2,'Clue two: you need some practice']];
-const media=(el,file,type)=>fetch(file).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{el.src=URL.createObjectURL(new Blob([b],{type}))}).catch(()=>{el.src=file});
-media(vid,'footage.mp4','video/mp4');
+const song=new Audio();
+// The voucher, the song and the film with sound are stored encrypted. The key is only in the link on the printed QR code (after the #), so the page alone never reveals them.
+async function open(file,type){
+  const k=location.hash.match(/^#([0-9a-f]{32})$/);if(!k||!self.crypto?.subtle)throw 0;
+  const d=new Uint8Array(await (await fetch(file)).arrayBuffer());
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(k[1].match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['decrypt']);
+  return URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12))],{type}));
+}
+const silent=()=>fetch('footage.mp4').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))).catch(()=>'footage.mp4');
+open('film.bin','video/mp4').then(u=>{vid.src=u;hello='Turn your sound up, then swipe yourself along it.';if(now==='ride'&&!tries)$('rideSay').textContent=hello},async()=>{vid.src=await silent()});
+open('song.bin','audio/mp4').then(u=>{song.src=u},()=>{});
 let filmTimer=0;
 function verdict(){clearTimeout(filmTimer);if(now!=='film')return;$('filmSay').textContent='Clue two: you need some practice';$('filmGo').hidden=$('filmAgain').hidden=false}
 function play(){
@@ -240,25 +250,17 @@ function play(){
 }
 vid.addEventListener('timeupdate',()=>{if(vid.ended||now!=='film'||vid.paused)return;const l=lines.filter(l=>l[0]<=vid.currentTime).pop();if(l&&$('filmSay').textContent!==l[1])$('filmSay').textContent=l[1]});
 vid.addEventListener('ended',()=>setTimeout(verdict,100));
-$('filmAgain').onclick=play;$('filmGo').onclick=()=>go('gift');
+$('filmAgain').onclick=play;
+addEventListener('visibilitychange',()=>{if(document.hidden)song.pause()});$('filmGo').onclick=()=>{if(song.src){try{song.currentTime=0}catch{}song.play().catch(()=>{})}go('gift')};
 
 // ---- 5: the present ----
-$('again').onclick=()=>go('ride');
-// The voucher is stored encrypted. The key is only in the link on the printed QR code (after the #), so the page alone never reveals it.
-async function unlock(){
-  const k=location.hash.match(/^#([0-9a-f]{32})$/);if(!k||!self.crypto?.subtle)return;
-  try{
-    const d=new Uint8Array(await (await fetch('locked.bin')).arrayBuffer());
-    const key=await crypto.subtle.importKey('raw',Uint8Array.from(k[1].match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['decrypt']);
-    const img=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12));
-    $('voucher').src=URL.createObjectURL(new Blob([img],{type:'image/jpeg'}));$('real').hidden=false;
-    $('stubSay').textContent="Merry Christmas, William. It's real, too. Scroll down.";
-  }catch{}
-}
-unlock();addEventListener('hashchange',unlock);
+$('again').onclick=()=>{song.pause();go('ride')};
+open('locked.bin','image/jpeg').then(u=>{
+  $('voucher').src=u;$('real').hidden=false;$('stubSay').textContent="Merry Christmas, William. It's real, too. Scroll down.";
+},()=>{});
 
 const enter={
-  ride(){p=best=tries=0;done=held=false;$('nudge').style.display='';$('rideSay').textContent='Swipe yourself along it to unlock.';drawRide()},
+  ride(){p=best=tries=0;done=held=false;$('nudge').style.display='';$('rideSay').textContent=hello;drawRide()},
   wipe(){wiped=false;wiping=null;lens.classList.remove('gone');$('wipeGo').hidden=true;$('wipeHead').textContent="There's water on the lens";$('wipeSay').textContent='Give it a wipe with your finger to find your first clue.';wipeImg.complete?fog():wipeImg.onload=fog},
   film(){setTimeout(play,calm?0:500)},
   gift(){$('gift').scrollTop=0;setTimeout(()=>{for(let i=0;i<5;i++)splash(W*(i+.5)/5,H*.98,34,(Math.random()-.5)*9,-24,W/5)},calm?0:600)}
